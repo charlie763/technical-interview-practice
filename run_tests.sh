@@ -24,13 +24,14 @@
 #
 # Examples:
 #   ./run_tests.sh \
-#     -f typescript/practice_problem_answers/cw_answer_01_donation_processor.ts \
+#     -f typescript/practice_problem_answers/cw_answer_01_geofence_alert_engine.ts \
 #     -c npm run test:01
 #
 # How it works (TypeScript):
-#   Extracts the stem from the answer filename (e.g. cw_answer_01_donation_processor),
-#   sets PRACTICE_ANSWER to that stem, then runs the Jest command from typescript/.
-#   jest.config.js uses moduleNameMapper to redirect the stub import to the answer file.
+#   Extracts the stem from the answer filename (e.g. cw_answer_01_geofence_alert_engine),
+#   sets PRACTICE_ANSWER to that stem, then runs the Vitest command from typescript/.
+#   vite.config.ts adds an alias that redirects the @problems/problem_NN_<name>
+#   stub import to the answer file.
 #
 # ── Go problems ───────────────────────────────────────────────────────────────
 # Usage:
