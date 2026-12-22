@@ -13,7 +13,7 @@ const answersDir = path.join(root, "practice_problem_answers");
  *
  *   import { twoSum } from "@problems/problem_01_two_sum";
  *
- * When run_tests.sh sets the ANSWER_FILE env var, we redirect that exact
+ * When PRACTICE_ANSWER is set (run_tests.sh does this), we redirect that exact
  * specifier to the candidate's answer file instead of the stub — no files
  * are copied or mutated, so an interrupted run can't leave the stub
  * clobbered.
@@ -22,12 +22,12 @@ const answersDir = path.join(root, "practice_problem_answers");
  * (e.g. cw_answer_01_two_sum.ts -> redirects "@problems/problem_01_two_sum").
  */
 function answerFileAlias() {
-  const answerPath = path.join( "practice_problem_answers"  , process.env.PRACTICE_ANSWER + ".ts");
-  if (!answerPath) return [];
+  const answer = process.env.PRACTICE_ANSWER;
+  if (!answer) return [];
 
-  const absAnswerPath =  path.resolve(answerPath);
+  const absAnswerPath = path.join(answersDir, `${answer}.ts`);
   if (!fs.existsSync(absAnswerPath)) {
-    throw new Error(`ANSWER_FILE not found: ${absAnswerPath}`);
+    throw new Error(`PRACTICE_ANSWER file not found: ${absAnswerPath}`);
   }
 
   const filename = path.basename(absAnswerPath);
