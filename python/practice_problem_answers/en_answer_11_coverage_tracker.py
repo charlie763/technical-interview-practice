@@ -139,17 +139,13 @@ class CoverageTracker:
         Results are sorted by station_id ascending.
         """
         stale_stations = []
-        print(self.stations.values(), self.heartbeats.get('sta-seed-3'))
         for station in self.stations.values():
           station_id = station['station_id']
           heartbeats = self.heartbeats.get(station_id)
-          print('hbsss', heartbeats)
           if not heartbeats:
-            print('hbsss', heartbeats)
             stale_stations.append(station)
           else:
             last_heartbeat = self.get_last_heartbeat(station_id)
-            print((datetime.fromisoformat(as_of_ts) - datetime.fromisoformat(last_heartbeat)).total_seconds(), stale_after_secs)
             if (datetime.fromisoformat(as_of_ts) - datetime.fromisoformat(last_heartbeat)).total_seconds() > stale_after_secs:
               stale_stations.append(station)
         return stale_stations
